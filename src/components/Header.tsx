@@ -111,6 +111,19 @@ export const Header: React.FC<HeaderProps> = ({
                 <Activity className="w-3.5 h-3.5" />
                 <span>Set 2: Bodyweight</span>
               </button>
+
+              <button
+                type="button"
+                id="routine-streetjump-btn"
+                onClick={() => {
+                  if ((window as any).Android && (window as any).Android.launchStreetJumpGame) {
+                    (window as any).Android.launchStreetJumpGame();
+                  }
+                }}
+                className="flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-stone-400 hover:text-amber-400"
+              >
+                <span>👟 Street Jump</span>
+              </button>
             </div>
 
             {/* Desktop right controls: Load config, Info, Sound, Summary */}

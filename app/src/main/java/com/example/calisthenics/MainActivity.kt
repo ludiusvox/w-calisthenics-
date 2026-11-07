@@ -7,8 +7,19 @@ import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.JavascriptInterface
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
+
+import android.content.Intent
+import com.example.calisthenics.street_jump_game.StreetJumpActivity
+
+class WebAppInterface(private val mContext: ComponentActivity) {
+    @JavascriptInterface
+    fun launchStreetJumpGame() {
+        mContext.startActivity(Intent(mContext, StreetJumpActivity::class.java))
+    }
+}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,6 +40,7 @@ class MainActivity : ComponentActivity() {
                 allowFileAccessFromFileURLs = true
                 allowUniversalAccessFromFileURLs = true
             }
+            addJavascriptInterface(WebAppInterface(this@MainActivity), "Android")
             webViewClient = object : WebViewClient() {
                 override fun onPageFinished(view: WebView?, url: String?) {
                     super.onPageFinished(view, url)
@@ -44,6 +56,7 @@ class MainActivity : ComponentActivity() {
         }
         
         webView.loadUrl("file:///android_asset/index.html")
+        
         setContentView(webView)
     }
 }
