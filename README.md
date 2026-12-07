@@ -54,3 +54,7 @@ keyPassword=***
   internet permission and makes no network calls.
 - `StreetJumpActivity` jump detection uses the accelerometer with a tunable force
   threshold and cooldown (Data & DB tab), persisted in SharedPreferences.
+
+## Releases
+
+- **v1.0.1**: Initial release with full hybrid WebApp + Native Android Street Jump Game, sensor jump tracking, SQLite workout history, and GitHub release automation.
