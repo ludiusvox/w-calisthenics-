@@ -13,6 +13,8 @@ interface ExerciseLoggerProps {
   sandbagWeight: number;
   weightUnit: 'lbs' | 'kg';
   onUpdateSandbagWeight: (wt: number) => void;
+  medBallWeight: number;
+  onUpdateMedBallWeight: (wt: number) => void;
   loggedSets: LoggedSet[];
   onLogSet: (setData: Omit<LoggedSet, 'id' | 'timestamp'>) => void;
   onNavigateMovement: (index: number) => void;
@@ -28,6 +30,8 @@ export const ExerciseLogger: React.FC<ExerciseLoggerProps> = ({
   sandbagWeight,
   weightUnit,
   onUpdateSandbagWeight,
+  medBallWeight,
+  onUpdateMedBallWeight,
   loggedSets,
   onLogSet,
   onNavigateMovement,
@@ -77,9 +81,9 @@ export const ExerciseLogger: React.FC<ExerciseLoggerProps> = ({
   }, [activeSetNumber]);
 
   const handleLogSet = () => {
-    const weightString = routineType === 'sandbag'
-      ? `${sandbagWeight} ${weightUnit}`
-      : 'Bodyweight';
+    const weightString = routineType === 'bodyweight'
+      ? 'Bodyweight'
+      : `${routineType === 'medball' ? medBallWeight : sandbagWeight} ${weightUnit}`;
 
     onLogSet({
       routineId: routineType,
@@ -238,20 +242,30 @@ export const ExerciseLogger: React.FC<ExerciseLoggerProps> = ({
             <div className="flex items-center justify-between text-xs text-stone-300">
               <span className="font-semibold uppercase tracking-wider flex items-center gap-1">
                 <Dumbbell className="w-3.5 h-3.5 text-stone-400" />
-                <span>{routineType === 'sandbag' ? 'Fixed Sandbag Load' : 'Load Resistance'}</span>
+                <span>{routineType === 'sandbag' ? 'Fixed Sandbag Load' : routineType === 'medball' ? 'Medicine Ball Load' : 'Load Resistance'}</span>
               </span>
               <span className="text-stone-400 text-[11px]">Set weights</span>
             </div>
 
-            {routineType === 'sandbag' ? (
+            {routineType === 'bodyweight' ? (
+              <div className="h-10 flex items-center px-3 bg-stone-900/90 border border-stone-700 rounded-lg text-stone-200 font-medium text-sm justify-between">
+                <span>Bodyweight Resistance</span>
+                <span className="text-xs text-stone-400">Leverage mechanics</span>
+              </div>
+            ) : (
               <div className="flex items-center space-x-2">
                 <input
-                  id="sandbag-weight-input"
+                  id={routineType === 'medball' ? 'medball-weight-input' : 'sandbag-weight-input'}
                   type="number"
-                  min="5"
+                  min={routineType === 'medball' ? 2 : 5}
                   max="300"
-                  value={sandbagWeight}
-                  onChange={(e) => onUpdateSandbagWeight(Math.max(5, parseInt(e.target.value) || 0))}
+                  value={routineType === 'medball' ? medBallWeight : sandbagWeight}
+                  onChange={(e) => {
+                    const minLoad = routineType === 'medball' ? 2 : 5;
+                    const parsed = Math.max(minLoad, parseInt(e.target.value) || 0);
+                    if (routineType === 'medball') onUpdateMedBallWeight(parsed);
+                    else onUpdateSandbagWeight(parsed);
+                  }}
                   className="w-24 h-10 bg-stone-900 border border-stone-700 rounded-lg text-center font-mono text-lg font-bold text-stone-100 focus:outline-none focus:border-amber-400"
                 />
                 <div className="text-sm font-semibold text-stone-300 font-mono">
@@ -260,11 +274,6 @@ export const ExerciseLogger: React.FC<ExerciseLoggerProps> = ({
                 <div className="text-[11px] text-stone-400 ml-auto leading-tight text-right">
                   Constant load for all sets
                 </div>
-              </div>
-            ) : (
-              <div className="h-10 flex items-center px-3 bg-stone-900/90 border border-stone-700 rounded-lg text-stone-200 font-medium text-sm justify-between">
-                <span>Bodyweight Resistance</span>
-                <span className="text-xs text-stone-400">Leverage mechanics</span>
               </div>
             )}
           </div>

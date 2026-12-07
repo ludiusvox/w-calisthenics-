@@ -18,7 +18,7 @@ export const MovementPicker: React.FC<MovementPickerProps> = ({
   return (
     <div className="bg-stone-900 rounded-xl p-3 sm:p-4 border border-stone-800">
       <div className="text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2.5 px-1">
-        7 Movements (5 Sets Each &bull; Soviet W-Wave)
+        {movements.length} Movements (5 Sets Each &bull; Soviet W-Wave)
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">

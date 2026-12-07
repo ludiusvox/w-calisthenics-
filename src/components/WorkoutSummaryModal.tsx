@@ -10,6 +10,7 @@ interface WorkoutSummaryModalProps {
   loggedSets: LoggedSet[];
   sandbagWeight: number;
   weightUnit: 'lbs' | 'kg';
+  medBallWeight: number;
   onResetWorkout: () => void;
 }
 
@@ -21,6 +22,7 @@ export const WorkoutSummaryModal: React.FC<WorkoutSummaryModalProps> = ({
   loggedSets,
   sandbagWeight,
   weightUnit,
+  medBallWeight,
   onResetWorkout
 }) => {
   const [copied, setCopied] = useState<boolean>(false);
@@ -41,6 +43,8 @@ export const WorkoutSummaryModal: React.FC<WorkoutSummaryModalProps> = ({
     report += `Routine: ${routine.title} (${routineType.toUpperCase()})\n`;
     if (routineType === 'sandbag') {
       report += `Sandbag Load: ${sandbagWeight} ${weightUnit} (Constant)\n`;
+    } else if (routineType === 'medball') {
+      report += `Medicine Ball Load: ${medBallWeight} ${weightUnit}\n`;
     }
     report += `Date: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}\n`;
     report += `Total Volume: ${totalSets} sets | ${totalReps} total reps | Avg RPE: ${avgRpe} | Avg Rest: ${avgRest}s\n\n`;
@@ -100,7 +104,7 @@ export const WorkoutSummaryModal: React.FC<WorkoutSummaryModalProps> = ({
             <div className="bg-stone-950/70 border border-stone-800 p-3 rounded-xl">
               <div className="text-[11px] text-stone-400 uppercase tracking-wider font-semibold">Total Sets</div>
               <div className="text-2xl font-black font-mono text-amber-400 mt-1">
-                {totalSets} <span className="text-xs font-normal text-stone-400">/ 35</span>
+                {totalSets} <span className="text-xs font-normal text-stone-400">/ {routine.movements.length * 5}</span>
               </div>
             </div>
 

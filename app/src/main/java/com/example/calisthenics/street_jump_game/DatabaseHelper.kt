@@ -38,8 +38,9 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_WORKOUTS")
-        onCreate(db)
+        // Single-table schema at version 1: preserve user history instead of dropping it.
+        // When the schema actually changes, bump DATABASE_VERSION and add real
+        // ALTER TABLE migrations here.
     }
 
     fun insertWorkout(session: WorkoutSession): Long {
@@ -50,14 +51,13 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         values.put(COLUMN_JUMP_COUNT, session.jumpCount)
         values.put(COLUMN_DURATION, session.durationSeconds)
 
-        val id = db.insert(TABLE_WORKOUTS, null, values)
-        db.close()
-        return id
+        // Connection is managed by SQLiteOpenHelper; closed once in onDestroy
+        return db.insert(TABLE_WORKOUTS, null, values)
     }
 
-    fun getAllWorkouts(): List<WorkoutSession> {
+    fun getAllWorkouts(limit: Int = 200): List<WorkoutSession> {
         val workoutList = mutableListOf<WorkoutSession>()
-        val selectQuery = "SELECT * FROM $TABLE_WORKOUTS ORDER BY $COLUMN_ID DESC"
+        val selectQuery = "SELECT * FROM $TABLE_WORKOUTS ORDER BY $COLUMN_ID DESC LIMIT $limit"
         val db = this.readableDatabase
         val cursor = db.rawQuery(selectQuery, null)
 
@@ -73,7 +73,6 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
             } while (cursor.moveToNext())
         }
         cursor.close()
-        db.close()
         return workoutList
     }
 }

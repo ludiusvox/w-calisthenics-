@@ -1,7 +1,15 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+}
+
+// Release signing secrets live in keystore.properties (gitignored), never in this file.
+val keystoreProperties = Properties().apply {
+    val propsFile = rootProject.file("keystore.properties")
+    if (propsFile.exists()) propsFile.inputStream().use { load(it) }
 }
 
 android {
@@ -20,10 +28,10 @@ android {
 
     signingConfigs {
         register("release") {
-            storeFile = file("../../google-key.jks")
-            storePassword = "nutritrack2024"
-            keyAlias = "nutritrack-key"
-            keyPassword = "nutritrack2024"
+            storeFile = file(keystoreProperties.getProperty("storeFile", "../../google-key.jks"))
+            storePassword = keystoreProperties.getProperty("storePassword", "")
+            keyAlias = keystoreProperties.getProperty("keyAlias", "")
+            keyPassword = keystoreProperties.getProperty("keyPassword", "")
         }
     }
 

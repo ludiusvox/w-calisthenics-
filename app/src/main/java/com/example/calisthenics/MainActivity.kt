@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.util.Log
 import android.webkit.ConsoleMessage
 import android.webkit.WebChromeClient
-import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.webkit.JavascriptInterface
@@ -32,11 +31,9 @@ class MainActivity : ComponentActivity() {
                 domStorageEnabled = true
                 allowFileAccess = true
                 allowContentAccess = true
-                databaseEnabled = true
                 mediaPlaybackRequiresUserGesture = false
-                mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
-                
-                // Fix CORS issues for ES modules in file:// origin
+
+                // Required for ES module scripts served from the file:// asset origin.
                 allowFileAccessFromFileURLs = true
                 allowUniversalAccessFromFileURLs = true
             }

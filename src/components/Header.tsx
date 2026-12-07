@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { RoutineType } from '../types';
 import { ROUTINES } from '../data/routines';
-import { Dumbbell, Activity, BarChart2, Volume2, VolumeX, Info, X } from 'lucide-react';
+import { Dumbbell, Activity, BarChart2, Volume2, VolumeX, Info, X, Circle } from 'lucide-react';
 
 interface HeaderProps {
   activeRoutine: RoutineType;
@@ -14,6 +14,8 @@ interface HeaderProps {
   onOpenSummary: () => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
+  medBallWeight: number;
+  onUpdateMedBallWeight: (wt: number) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -26,9 +28,14 @@ export const Header: React.FC<HeaderProps> = ({
   loggedSetsCount,
   onOpenSummary,
   soundEnabled,
-  onToggleSound
+  onToggleSound,
+  medBallWeight,
+  onUpdateMedBallWeight
 }) => {
   const [showInfoModal, setShowInfoModal] = useState<boolean>(false);
+  const totalTargetSets = ROUTINES[activeRoutine].movements.length * 5;
+  // The Street Jump tab only works inside the Android WebView shell (window.Android bridge)
+  const hasAndroidBridge = typeof window !== 'undefined' && !!(window as any).Android;
 
   return (
     <>
@@ -77,7 +84,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="px-2.5 py-1.5 rounded-lg bg-stone-800 text-stone-200 text-xs font-mono font-bold border border-stone-700 flex items-center gap-1"
                 >
                   <BarChart2 className="w-3.5 h-3.5 text-amber-400" />
-                  <span>{loggedSetsCount}/35</span>
+                  <span>{loggedSetsCount}/{totalTargetSets}</span>
                 </button>
               </div>
             </div>
@@ -114,6 +121,21 @@ export const Header: React.FC<HeaderProps> = ({
 
               <button
                 type="button"
+                id="routine-medball-tab"
+                onClick={() => onSelectRoutine('medball')}
+                className={`flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                  activeRoutine === 'medball'
+                    ? 'bg-amber-500 text-stone-950 shadow-sm'
+                    : 'text-stone-400 hover:text-stone-200'
+                }`}
+              >
+                <Circle className="w-3.5 h-3.5" />
+                <span>Set 3: Med Ball</span>
+              </button>
+
+              {hasAndroidBridge && (
+              <button
+                type="button"
                 id="routine-streetjump-btn"
                 onClick={() => {
                   if ((window as any).Android && (window as any).Android.launchStreetJumpGame) {
@@ -124,19 +146,25 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <span>👟 Street Jump</span>
               </button>
+              )}
             </div>
 
             {/* Desktop right controls: Load config, Info, Sound, Summary */}
             <div className="hidden md:flex items-center gap-2">
-              {activeRoutine === 'sandbag' && (
+              {activeRoutine !== 'bodyweight' && (
                 <div className="flex items-center bg-stone-950/80 border border-stone-800 rounded-lg px-2.5 py-1 text-xs text-stone-300 gap-1.5">
-                  <span className="text-stone-400">Bag:</span>
+                  <span className="text-stone-400">{activeRoutine === 'medball' ? 'Ball:' : 'Bag:'}</span>
                   <input
                     type="number"
-                    min="5"
+                    min={activeRoutine === 'medball' ? 2 : 5}
                     max="300"
-                    value={sandbagWeight}
-                    onChange={(e) => onUpdateSandbagWeight(Math.max(5, parseInt(e.target.value) || 0))}
+                    value={activeRoutine === 'medball' ? medBallWeight : sandbagWeight}
+                    onChange={(e) => {
+                      const minLoad = activeRoutine === 'medball' ? 2 : 5;
+                      const parsed = Math.max(minLoad, parseInt(e.target.value) || 0);
+                      if (activeRoutine === 'medball') onUpdateMedBallWeight(parsed);
+                      else onUpdateSandbagWeight(parsed);
+                    }}
                     className="w-12 bg-transparent text-amber-400 font-mono font-bold text-center focus:outline-none focus:ring-1 focus:ring-amber-400 rounded"
                   />
                   <button
@@ -174,7 +202,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold border border-stone-700 flex items-center gap-1.5 transition"
               >
                 <BarChart2 className="w-4 h-4 text-amber-400" />
-                <span>Log ({loggedSetsCount}/35)</span>
+                <span>Log ({loggedSetsCount}/{totalTargetSets})</span>
               </button>
             </div>
           </div>

@@ -10,10 +10,17 @@
 /.idea/assetWizardSettings.xml
 .DS_Store
 /build
+/app/build/
+/.kotlin/
 /captures
 .externalNativeBuild
 .cxx
 local.properties
+
+# Signing secrets (never commit; see keystore.properties.example)
+keystore.properties
+*.jks
+*.keystore
 
 # Node
 node_modules/

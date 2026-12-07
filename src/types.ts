@@ -1,4 +1,4 @@
-export type RoutineType = 'sandbag' | 'bodyweight';
+export type RoutineType = 'sandbag' | 'bodyweight' | 'medball';
 
 export interface WaveTarget {
   setNumber: number; // 1 to 5

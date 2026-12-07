@@ -1,20 +1,56 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Soviet "W" Wave — Calisthenics & Street Jump Trainer
 
-# Run and deploy your AI Studio app
+A hybrid workout app for the Soviet "W" Wave training protocol:
 
-This contains everything you need to run your app locally.
+- **Web app (React + Vite + Tailwind)** — the main trainer: 5-set W-wave rep/RPE
+  logging with rest timers for three routines:
+  1. **Sandbag** — fixed-weight sandbag movements (deadlift, floor press, lunges,
+     swings, burpee-to-clean, rows, plank pull-throughs, overhead press, deficit push-ups)
+  2. **Bodyweight** — pattern-matched no-equipment equivalents using household leverage
+  3. **Med Ball + Push-Up Bar** — dedicated upper-body session (overhead press, pike /
+     bar / archer push-ups, chest pass, Russian twist, prone Y-T-W)
+- **Native Android shell (Kotlin + Compose)** — `MainActivity` hosts the web app in a
+  WebView; `StreetJumpActivity` is a native 60-foot street-grid hopscotch workout game
+  with accelerometer jump detection, voice cues (TTS + pre-recorded audio), and a
+  SQLite workout log.
 
-View your app in AI Studio: https://ai.studio/apps/224deab2-6c97-474b-8662-5ad7696e7609
+## Web app
 
-## Run Locally
+```bash
+npm install
+npm run dev        # dev server on :3000
+npm run lint       # tsc --noEmit
+npm run build      # production build to dist/
+npm run sync:android  # build + copy dist/ into app/src/main/assets/
+```
 
-**Prerequisites:**  Node.js
+Set logging persists to `localStorage`; nothing leaves the device.
 
+## Android app
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+./gradlew.bat :app:assembleDebug     # debug build
+./gradlew.bat :app:assembleRelease   # release build (needs signing below)
+```
+
+### Release signing
+
+Signing credentials are **not** in the repo. Copy `keystore.properties.example` to
+`keystore.properties` (gitignored) and fill in real values:
+
+```
+storeFile=../../google-key.jks
+storePassword=***
+keyAlias=...
+keyPassword=***
+```
+
+`app/build.gradle.kts` reads that file at configuration time. Never commit
+`keystore.properties` or any `.jks`/`.keystore` file.
+
+## Notes
+
+- The WebView only loads bundled `file:///android_asset` content; the app declares no
+  internet permission and makes no network calls.
+- `StreetJumpActivity` jump detection uses the accelerometer with a tunable force
+  threshold and cooldown (Data & DB tab), persisted in SharedPreferences.

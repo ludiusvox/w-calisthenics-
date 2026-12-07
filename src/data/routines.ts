@@ -1,4 +1,4 @@
-import { Routine, WaveTarget } from '../types';
+import { Routine, RoutineType, WaveTarget } from '../types';
 
 export const SOVIET_W_WAVE: WaveTarget[] = [
   {
@@ -54,7 +54,7 @@ export const SOVIET_W_WAVE: WaveTarget[] = [
   }
 ];
 
-export const ROUTINES: Record<'sandbag' | 'bodyweight', Routine> = {
+export const ROUTINES: Record<RoutineType, Routine> = {
   sandbag: {
     id: 'sandbag',
     title: 'Set 1: Sandbag Routine',
@@ -116,6 +116,22 @@ export const ROUTINES: Record<'sandbag' | 'bodyweight', Routine> = {
         pattern: 'Anti-Rotation Core Stability',
         cues: 'In a high plank over the bag, reach across with the opposite hand and drag the bag under your chest.',
         equipment: 'Fixed-weight Sandbag'
+      },
+      {
+        id: 'sb_overhead_press',
+        name: 'Sandbag Overhead Press',
+        order: 8,
+        pattern: 'Vertical Upper-Body Press',
+        cues: 'Clean the bag to your rack position, brace your core and glutes, then press it overhead to a full lockout without arching your back.',
+        equipment: 'Fixed-weight Sandbag'
+      },
+      {
+        id: 'sb_deficit_pushup',
+        name: 'Sandbag Deficit Push-Up',
+        order: 9,
+        pattern: 'Horizontal Upper-Body Press (Deficit)',
+        cues: 'Grip the bag (or place your hands beside it), let your chest sink below hand level for a deep stretch, then press through with a locked-out core.',
+        equipment: 'Fixed-weight Sandbag + Floor'
       }
     ]
   },
@@ -189,6 +205,72 @@ export const ROUTINES: Record<'sandbag' | 'bodyweight', Routine> = {
         cues: 'Hold a forearm plank while actively flexing quads, squeezing glutes, and dragging elbows toward toes to generate full-body tension.',
         equipment: 'Bodyweight (Floor)',
         notes: 'Log reps or equivalent seconds of hard maximal tension.'
+      }
+    ]
+  },
+  medball: {
+    id: 'medball',
+    title: 'Set 3: Med Ball + Push-Up Bar',
+    subtitle: 'Upper-Body Focus (Medicine Ball & Bars)',
+    description: 'Dedicated upper-body session: overhead pressing, push-up variations, and med ball power work — following the same Soviet "W" wave 5-set structure.',
+    movements: [
+      {
+        id: 'mb_overhead_press',
+        name: 'Med Ball Overhead Press',
+        order: 1,
+        pattern: 'Vertical Upper-Body Press',
+        cues: 'Clean the ball to your shoulders, brace your core, and press straight overhead to lockout. Strict press only — no leg drive.',
+        equipment: 'Medicine Ball'
+      },
+      {
+        id: 'mb_pike_pushup',
+        name: 'Pike Push-Up (Bars)',
+        order: 2,
+        pattern: 'Vertical Upper-Body Press (Shoulder Focus)',
+        cues: 'Hands on the bars, hips stacked high over shoulders; bend elbows and lower the crown of your head toward the floor, then press back up.',
+        equipment: 'Push-Up Bar'
+      },
+      {
+        id: 'mb_bar_pushup',
+        name: 'Push-Up Bar Push-Up',
+        order: 3,
+        pattern: 'Horizontal Upper-Body Press',
+        cues: 'Grip the bars for neutral wrists, descend until elbows pass forearms parallel, and press through a full lockout.',
+        equipment: 'Push-Up Bar'
+      },
+      {
+        id: 'mb_archer_pushup',
+        name: 'Archer Push-Up',
+        order: 4,
+        pattern: 'Unilateral Horizontal Press',
+        cues: 'Wide grip; lower your chest toward one straight arm while the other stays locked across your chest, then alternate sides.',
+        equipment: 'Push-Up Bar or Floor'
+      },
+      {
+        id: 'mb_chest_pass',
+        name: 'Med Ball Chest Pass',
+        order: 5,
+        pattern: 'Explosive Horizontal Press Power',
+        cues: 'Face a wall, hinge and load, then explode the ball off your chest into the wall and catch the rebound under control.',
+        equipment: 'Medicine Ball + Wall',
+        notes: 'Power movement: maximize intent on every rep, not fatigue.'
+      },
+      {
+        id: 'mb_russian_twist',
+        name: 'Med Ball Russian Twist',
+        order: 6,
+        pattern: 'Rotational Core',
+        cues: 'Sit with heels down, lean back about 45 degrees, and rotate the ball hip-to-hip without slumping your spine.',
+        equipment: 'Medicine Ball'
+      },
+      {
+        id: 'mb_prone_ytw',
+        name: 'Prone Y-T-W Raise',
+        order: 7,
+        pattern: 'Rear Delt & Mid-Traps',
+        cues: 'Lie face down, thumbs toward the ceiling; raise arms through Y, T, and W shapes, squeezing shoulder blades down and back.',
+        equipment: 'Floor (optional light med ball)',
+        notes: 'High-rep shoulder-health finisher; keep the neck long.'
       }
     ]
   }

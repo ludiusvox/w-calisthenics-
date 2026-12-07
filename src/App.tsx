@@ -11,6 +11,7 @@ import { WorkoutSummaryModal } from './components/WorkoutSummaryModal';
 const STORAGE_KEY_SETS = 'soviet_w_wave_sets_v1';
 const STORAGE_KEY_ROUTINE = 'soviet_w_wave_routine_v1';
 const STORAGE_KEY_WEIGHT = 'soviet_w_wave_weight_v1';
+const STORAGE_KEY_MEDBALL_WEIGHT = 'soviet_w_wave_medball_weight_v1';
 const STORAGE_KEY_UNIT = 'soviet_w_wave_unit_v1';
 const STORAGE_KEY_REST = 'soviet_w_wave_rest_v1';
 
@@ -19,7 +20,7 @@ export default function App() {
   const [activeRoutine, setActiveRoutine] = useState<RoutineType>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY_ROUTINE);
-      return saved === 'bodyweight' ? 'bodyweight' : 'sandbag';
+      return saved === 'bodyweight' || saved === 'medball' ? saved : 'sandbag';
     } catch {
       return 'sandbag';
     }
@@ -31,6 +32,15 @@ export default function App() {
       return saved ? Number(saved) : 50;
     } catch {
       return 50;
+    }
+  });
+
+  const [medBallWeight, setMedBallWeight] = useState<number>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_MEDBALL_WEIGHT);
+      return saved ? Number(saved) : 10;
+    } catch {
+      return 10;
     }
   });
 
@@ -84,6 +94,14 @@ export default function App() {
       // Storage error ignored
     }
   }, [sandbagWeight]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_MEDBALL_WEIGHT, medBallWeight.toString());
+    } catch {
+      // Storage error ignored
+    }
+  }, [medBallWeight]);
 
   useEffect(() => {
     try {
@@ -161,6 +179,8 @@ export default function App() {
         onOpenSummary={() => setIsSummaryOpen(true)}
         soundEnabled={soundEnabled}
         onToggleSound={() => setSoundEnabled(prev => !prev)}
+        medBallWeight={medBallWeight}
+        onUpdateMedBallWeight={setMedBallWeight}
       />
 
       {/* Main Container */}
@@ -216,6 +236,8 @@ export default function App() {
           sandbagWeight={sandbagWeight}
           weightUnit={weightUnit}
           onUpdateSandbagWeight={setSandbagWeight}
+          medBallWeight={medBallWeight}
+          onUpdateMedBallWeight={setMedBallWeight}
           loggedSets={routineLoggedSets}
           onLogSet={handleLogSet}
           onNavigateMovement={(idx) => setActiveMovementIndex(idx)}
@@ -233,6 +255,7 @@ export default function App() {
         loggedSets={routineLoggedSets}
         sandbagWeight={sandbagWeight}
         weightUnit={weightUnit}
+        medBallWeight={medBallWeight}
         onResetWorkout={handleResetWorkout}
       />
 

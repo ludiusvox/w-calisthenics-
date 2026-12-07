@@ -7,6 +7,7 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.media.MediaPlayer
 import android.os.Bundle
+import android.os.SystemClock
 import android.speech.tts.TextToSpeech
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -29,7 +30,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -228,6 +228,24 @@ class StreetJumpActivity : ComponentActivity(), TextToSpeech.OnInitListener, Sen
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 
+    private fun registerJumpSensor() {
+        accelerometer?.let {
+            sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Re-arm jump detection when returning to the app mid-workout
+        if (isWorkoutActive) registerJumpSensor()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        // Stop counting jumps while backgrounded (e.g. phone in a pocket)
+        if (isWorkoutActive) sensorManager.unregisterListener(this)
+    }
+
     private fun speakOut(text: String) {
         val resId = audioMap[text]
         if (resId != null) {
@@ -261,6 +279,7 @@ class StreetJumpActivity : ComponentActivity(), TextToSpeech.OnInitListener, Sen
             tts.shutdown()
         }
         sensorManager.unregisterListener(this)
+        if (::dbHelper.isInitialized) dbHelper.close()
         super.onDestroy()
     }
 
@@ -271,22 +290,25 @@ class StreetJumpActivity : ComponentActivity(), TextToSpeech.OnInitListener, Sen
         // Workout Loop & Timer Engine
         LaunchedEffect(isWorkoutActive, selectedRoutine) {
             if (isWorkoutActive) {
-                accelerometer?.let {
-                    sensorManager.registerListener(this@StreetJumpActivity, it, SensorManager.SENSOR_DELAY_GAME)
+                if (accelerometer == null) {
+                    Toast.makeText(this@StreetJumpActivity, "No accelerometer detected - jump counting disabled", Toast.LENGTH_LONG).show()
                 }
-                
+                registerJumpSensor()
+
                 var stepIndex = 0
                 speakOut("Starting ${selectedRoutine.name}.")
                 delay(3000)
+                val workoutStartElapsed = SystemClock.elapsedRealtime()
 
                 while(isWorkoutActive) {
                     val instruction = selectedRoutine.pattern[stepIndex % selectedRoutine.pattern.size]
                     currentInstruction = instruction
                     speakOut(instruction)
-                    
+
                     delay(4000) // 4 second pacing
                     stepIndex++
-                    workoutTimeSeconds += 4
+                    // Wall-clock based so the session timer never drifts from coroutine pacing
+                    workoutTimeSeconds = ((SystemClock.elapsedRealtime() - workoutStartElapsed) / 1000).toInt()
                 }
             } else {
                 sensorManager.unregisterListener(this@StreetJumpActivity)
@@ -493,6 +515,7 @@ class StreetJumpActivity : ComponentActivity(), TextToSpeech.OnInitListener, Sen
                     } else {
                         // Starting fresh
                         isWorkoutActive = true
+                        currentInstruction = "Ready to start"
                         jumpCount = 0 
                         workoutTimeSeconds = 0
                     }
