@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Soviet "W" Wave Calisthenics</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1a1a1a;
+      --muted: #555555;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --fg: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #374151;
+        --accent: #60a5fa;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: 1.85rem;
+      margin-bottom: 0.25rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+    ul {
+      padding-left: 1.25rem;
+    }
+    li {
+      margin-bottom: 0.4rem;
+    }
+    a {
+      color: var(--accent);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="meta">
+    <strong>App:</strong> Soviet "W" Wave — Calisthenics &amp; Street Jump Trainer (<code>com.wcalisthenics.app</code>)<br />
+    <strong>Developer:</strong> ludiusvox<br />
+    <strong>Effective Date:</strong> December 15, 2026
+  </p>
+
+  <p>
+    This Privacy Policy explains how <strong>Soviet "W" Wave — Calisthenics &amp; Street Jump Trainer</strong>
+    (the "App") handles user information. In short: the App works completely offline and does not collect,
+    transmit, sell, or share any personal data.
+  </p>
+
+  <h2>1. No Data Collection or Network Access</h2>
+  <p>
+    The App does not require an account or login, does not request the Android <code>INTERNET</code> permission,
+    and makes no network connections. It contains no advertisements, no analytics services, and no third-party
+    tracking SDKs.
+  </p>
+
+  <h2>2. Data Stored Locally on Your Device</h2>
+  <p>
+    To provide workout logging and customization, the App stores the following information exclusively on your device:
+  </p>
+  <ul>
+    <li><strong>Calisthenics workout logs:</strong> Set reps, RPE values, and routine progress stored in local WebView storage (<code>localStorage</code>).</li>
+    <li><strong>Street Jump workout history:</strong> Session dates, routine names, jump counts, and durations stored in a local SQLite database (<code>StreetJumpDB.db</code>).</li>
+    <li><strong>Sensor preferences:</strong> Accelerometer jump threshold and cooldown settings stored in Android <code>SharedPreferences</code>.</li>
+  </ul>
+  <p>
+    This data never leaves your device through the App. If you have Android Auto Backup enabled in your device
+    settings, Android may back up local app data to your personal Google account according to your system settings;
+    the developer does not have access to this data.
+  </p>
+
+  <h2>3. Device Sensors and Audio</h2>
+  <ul>
+    <li><strong>Accelerometer:</strong> Used strictly in real time on your device to detect jumps during the Street Jump workout mode. Raw sensor readings are not recorded or transmitted.</li>
+    <li><strong>Audio &amp; Text-to-Speech (TTS):</strong> Used locally on your device to play workout voice cues.</li>
+  </ul>
+
+  <h2>4. Data Retention and Deletion</h2>
+  <p>
+    Because all data is stored locally on your device, you have full control over it. You can permanently delete all
+    data created by the App at any time by clearing the App's storage in Android Settings or uninstalling the App.
+  </p>
+
+  <h2>5. Children's Privacy</h2>
+  <p>
+    The App does not knowingly collect personal information from anyone, including children under the age of 13.
+  </p>
+
+  <h2>6. Changes to This Policy</h2>
+  <p>
+    If this Privacy Policy is updated in the future, the revised version will be posted at this URL with an updated
+    effective date.
+  </p>
+
+  <h2>7. Contact</h2>
+  <p>
+    If you have any questions about this Privacy Policy, you can contact the developer via the project's GitHub
+    repository:
+    <a href="https://github.com/ludiusvox/w-calisthenics-/issues">https://github.com/ludiusvox/w-calisthenics-/issues</a>.
+  </p>
+</body>
+</html>
