@@ -14,13 +14,13 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "com.example.calisthenics"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.wcalisthenics.app"
         minSdk = 24
-        targetSdk = 34
-        versionCode = 2
+        targetSdk = 36
+        versionCode = 3
         versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
