@@ -17,7 +17,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.calisthenics"
+        applicationId = "com.wcalisthenics.app"
         minSdk = 24
         targetSdk = 34
         versionCode = 2
