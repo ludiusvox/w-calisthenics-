@@ -39,7 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="bg-stone-900/95 backdrop-blur-md border-b border-stone-800 sticky top-0 z-30">
+      <header className="bg-stone-900/95 backdrop-blur-md border-b border-stone-800 sticky top-0 z-30 pt-[env(safe-area-inset-top)]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             {/* Logo & Title */}

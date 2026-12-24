@@ -9,6 +9,8 @@ import android.webkit.WebViewClient
 import android.webkit.JavascriptInterface
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.SystemBarStyle
+import android.graphics.Color
 
 import android.content.Intent
 import com.example.calisthenics.street_jump_game.StreetJumpActivity
@@ -23,7 +25,10 @@ class WebAppInterface(private val mContext: ComponentActivity) {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         
         val webView = WebView(this).apply {
             settings.apply {

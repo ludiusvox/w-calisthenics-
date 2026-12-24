@@ -115,8 +115,14 @@ export const RestTimer: React.FC<RestTimerProps> = ({
   };
 
   const addSeconds = (amount: number) => {
-    setSecondsRemaining((prev) => Math.max(0, prev + amount));
-    setTargetDuration((prev) => Math.max(15, prev + amount));
+    setTargetDuration((prevTarget) => {
+      const newTarget = Math.max(60, Math.min(90, prevTarget + amount));
+      const actualChange = newTarget - prevTarget;
+      if (actualChange !== 0) {
+        setSecondsRemaining((prevSec) => Math.max(0, prevSec + actualChange));
+      }
+      return newTarget;
+    });
   };
 
   const formatTime = (secs: number) => {
